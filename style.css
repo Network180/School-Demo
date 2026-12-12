@@ -156,9 +156,16 @@ address { font-style: normal; }
 }
 .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; margin-right: auto; }
 .brand-crest { flex: none; transition: opacity .2s, transform .2s; }
-/* On the homepage the crest starts in the hero; script.js adds this class until it docks */
-.js .brand-crest { opacity: 0; transform: scale(.6); }
-.js .site-header.is-docked .brand-crest { opacity: 1; transform: none; }
+/* Homepage only: the crest starts in the hero. Until it docks, the corner is empty
+   and script.js slides the school name left into that space. */
+.js .home .brand-crest { opacity: 0; transition: none; }
+.js .home .site-header.is-docked .brand-crest { opacity: 1; animation: crest-land .35s ease-out; }
+.js .home .brand-name { will-change: transform; }
+@keyframes crest-land {
+  0% { transform: scale(1.18) rotate(-4deg); }
+  60% { transform: scale(.96) rotate(1deg); }
+  100% { transform: none; }
+}
 .brand-name { font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; line-height: 1.05; }
 .brand-sub { display: block; font-family: var(--font-body); font-weight: 400; font-size: .8rem; color: var(--cocoa-soft); }
 
@@ -219,34 +226,34 @@ body.menu-locked { overflow: hidden; }
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   min-height: min(calc(100vh - var(--header-h) - 34px), 720px);
   background: var(--cream);
 }
-.hero-photo { grid-column: 2; grid-row: 1; display: block; background: #F6C38A; border-bottom-left-radius: 260px; overflow: hidden; }
+.hero-photo { grid-column: 1; grid-row: 1; display: block; background: #F6C38A; border-bottom-right-radius: 260px; overflow: hidden; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; background: #F6C38A; }
 .hero-content {
-  grid-column: 1; grid-row: 1;
+  grid-column: 2; grid-row: 1;
   display: flex; flex-direction: column; justify-content: center;
-  padding: 3rem 2rem 3rem max(1.25rem, calc((100vw - var(--max)) / 2));
+  padding: 3rem max(1.25rem, calc((100vw - var(--max)) / 2)) 3rem clamp(2rem, 4vw, 4rem);
 }
 .hero-crest {
   position: absolute; z-index: 60;
-  left: calc(41.666% - 40px); bottom: 2.5rem;
+  left: max(1.25rem, calc((100vw - var(--max)) / 2)); bottom: 2.5rem;
   width: 200px; height: 240px;
   filter: drop-shadow(0 10px 14px rgba(58, 36, 22, .3));
   transform-origin: center;
   will-change: transform;
 }
-.hero-text { max-width: 30rem; padding-right: 3rem; }
+.hero-text { max-width: 30rem; }
 .hero h1 { font-size: clamp(2.8rem, 1.6rem + 4.2vw, 5rem); font-weight: 800; letter-spacing: -0.025em; line-height: .98; margin-bottom: 1.2rem; }
 .hero-slogan { text-wrap: balance; font-size: clamp(1.2rem, 1rem + .7vw, 1.5rem); color: var(--cocoa-soft); max-width: 24ch; margin-bottom: 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero-photo { grid-column: 1; grid-row: 1; height: 52vh; min-height: 280px; max-height: 460px; border-bottom-left-radius: 0; border-bottom-right-radius: 140px; }
-  .hero-content { grid-row: 2; padding: 0 1.25rem 3rem; }
+  .hero-photo { grid-column: 1; grid-row: 1; height: 52vh; min-height: 280px; max-height: 460px; border-bottom-right-radius: 140px; }
+  .hero-content { grid-column: 1; grid-row: 2; padding: 0 1.25rem 3rem; }
   .hero-crest { position: relative; left: auto; bottom: auto; width: 128px; height: 154px; margin-top: -96px; margin-bottom: 1rem; }
   .hero-text { padding-right: 0; }
 }
@@ -335,6 +342,8 @@ body.menu-locked { overflow: hidden; }
 }
 .intake-card h3 { font-size: 1.6rem; }
 .intake-date { padding: .9rem 1rem; background: var(--cream); border-radius: 12px; }
+.intake-call { margin: 0; }
+.intake-call a { font-weight: 700; color: var(--ember); text-underline-offset: 4px; display: inline-block; padding-block: .7rem; }
 .intake-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin-top: 1.5rem; }
 @media (max-width: 860px) { .admissions-grid { grid-template-columns: 1fr; } }
 
@@ -442,4 +451,70 @@ body.menu-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* =========================================================
+   17. Subjects page (subjects.html)
+   ========================================================= */
+.page-intro { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem; }
+.breadcrumb { font-size: .95rem; color: var(--cocoa-soft); margin-bottom: 1.25rem; }
+.breadcrumb a { color: var(--ember); font-weight: 700; text-underline-offset: 4px; display: inline-block; padding-block: .7rem; }
+.page-intro h1 { font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1; max-width: 16ch; text-wrap: balance; }
+.intro-lead { font-size: 1.2rem; max-width: 40rem; color: var(--cocoa-soft); }
+
+/* jump links: stick under the header so parents can hop between stages */
+.level-nav {
+  position: sticky; top: var(--header-h); z-index: 30;
+  background: var(--cream); border-block: 1px solid var(--line);
+}
+.level-nav ul { list-style: none; margin-block: 0; padding: .6rem 0; display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+.level-nav a {
+  display: block; white-space: nowrap; min-height: 44px; padding: .6rem 1rem;
+  border: 2px solid var(--cocoa); border-radius: 999px;
+  text-decoration: none; font-weight: 700; font-size: .95rem;
+}
+.level-nav a:hover { background: var(--sand); }
+
+html:has(.subjects-page) { scroll-padding-top: calc(var(--header-h) + 66px); }
+.level { padding-block: clamp(3rem, 6vw, 5rem); }
+.level:nth-of-type(even) { background: var(--paper); border-block: 1px solid var(--line); }
+.level-grid { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.level-head { position: relative; padding-top: 3.25rem; }
+.level-head::before { /* the same growing dot as the homepage path */
+  content: ""; position: absolute; left: 0; top: calc(20px - var(--dot) / 2);
+  width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--sun);
+}
+.level-head h2 { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem); }
+.level-ages { font-family: var(--font-head); font-weight: 700; color: var(--ember); font-size: 1.1rem; }
+.level-source { display: inline-block; font-size: .85rem; font-weight: 700; padding: .1rem .6rem; border-radius: 6px; background: var(--sand); }
+.bece-note { margin-top: 1rem; padding: 1rem 1.2rem; border-left: 6px solid var(--sun); background: var(--cream); border-radius: 0 12px 12px 0; }
+.bece-note strong { display: block; font-family: var(--font-head); font-size: 2.4rem; line-height: 1; }
+
+.level-subjects { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
+.subject-group h3 {
+  font-size: 1.05rem; color: var(--cocoa-soft); font-weight: 700;
+  padding-bottom: .5rem; border-bottom: 3px solid var(--sun); margin-bottom: .75rem;
+}
+.subject-list { list-style: none; margin: 0; padding: 0; }
+.subject-list li { padding: .6rem 0; }
+.subject-list li + li { border-top: 1px dashed var(--line); }
+.subject-list strong { display: block; font-family: var(--font-head); font-size: 1.2rem; line-height: 1.25; }
+.subject-list span { display: block; color: var(--cocoa-soft); font-size: 1rem; }
+
+.subjects-cta { background: var(--sand); padding-block: clamp(3rem, 6vw, 5rem); }
+.cta-inner > * { max-width: 44rem; }
+.source-note { margin-top: 2rem; font-size: .9rem; color: var(--cocoa-soft); }
+
+@media (max-width: 860px) {
+  .level-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (max-width: 560px) {
+  .level-subjects { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+.subject-group:only-child { grid-column: 1 / -1; }
+.subject-group:only-child .subject-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+.subject-group:only-child .subject-list li:nth-child(2) { border-top: 0; }
+@media (max-width: 560px) {
+  .subject-group:only-child .subject-list { grid-template-columns: 1fr; }
+  .subject-group:only-child .subject-list li:nth-child(2) { border-top: 1px dashed var(--line); }
 }
