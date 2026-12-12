@@ -353,6 +353,7 @@ body.menu-locked { overflow: hidden; }
 .post { background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .post img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
 .post-featured { grid-row: span 2; }
+.post:not(.post-featured) { align-self: start; }
 .post-featured img { aspect-ratio: 4 / 3; }
 .post-body { padding: 1.25rem 1.5rem 1.5rem; }
 .post h3 a { text-decoration: none; }
@@ -362,40 +363,114 @@ body.menu-locked { overflow: hidden; }
 .post-meta { font-size: .9rem; color: var(--cocoa-soft); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .5rem; }
 .sample-tag { border: 1.5px dashed var(--ember); color: var(--ember); border-radius: 6px; padding: 0 .4rem; font-size: .8rem; font-weight: 700; }
 
-.events { margin-top: 3rem; display: grid; grid-template-columns: 1fr 3fr; gap: 1rem 2rem; align-items: start; }
-.events-title { font-size: 1.6rem; }
-.event-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.event-list li { display: flex; gap: 1rem; align-items: flex-start; }
-.event-list time {
-  flex: none; width: 3.75rem; padding: .4rem 0; text-align: center;
-  border-radius: 12px; background: var(--sun); line-height: 1.05;
-}
-.event-list .d { display: block; font-family: var(--font-head); font-weight: 800; font-size: 1.6rem; }
-.event-list .m { display: block; font-size: .85rem; font-weight: 700; }
-.event-list strong { display: block; line-height: 1.3; }
-.event-list div span { color: var(--cocoa-soft); font-size: .95rem; }
 @media (max-width: 900px) {
   .news-grid { grid-template-columns: 1fr 1fr; }
   .post-featured { grid-column: 1 / -1; grid-row: auto; }
-  .events { grid-template-columns: 1fr; }
-  .event-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) { .news-grid { grid-template-columns: 1fr; } }
 
 /* ---------- 12. Gallery ---------- */
-.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; gap: 1rem; }
-.gallery-grid figure { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--sand); }
-.gallery-grid img { width: 100%; height: 100%; object-fit: cover; }
-.gallery-grid .g-tall { grid-row: span 2; }
-.gallery-grid .g-wide { grid-column: span 2; }
-.gallery-grid figcaption {
-  position: absolute; left: .75rem; bottom: .75rem;
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; grid-auto-flow: dense; gap: 1rem; overflow: hidden; }
+.g-item { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--sand); }
+.g-item[hidden] { display: none; }
+.g-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.g-open img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.g-open:hover img { transform: scale(1.04); }
+.g-open:focus-visible { outline: 3px solid var(--ember); outline-offset: -3px; }
+.g-item:nth-child(1) { grid-row: span 2; }
+.g-item:nth-child(2) { grid-column: span 2; }
+.g-item figcaption {
+  position: absolute; left: .75rem; bottom: .75rem; pointer-events: none;
   background: var(--cream); padding: .2rem .7rem; border-radius: 999px; font-size: .9rem; font-weight: 700;
 }
-@media (max-width: 700px) {
-  .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
-  .gallery-grid .g-wide { grid-column: span 1; }
+/* Opened: four columns, a mix of tall and wide tiles */
+.gallery-grid.is-expanded { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; }
+.gallery-grid.is-expanded .g-item:nth-child(7n + 5) { grid-row: span 2; }
+.gallery-grid.is-expanded .g-item:nth-child(7n + 8) { grid-column: span 2; }
+.gallery-grid.is-expanded .g-item:nth-child(n + 5) { animation: tile-in .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes tile-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.gallery-more { display: flex; justify-content: center; margin-top: 1.75rem; }
+
+.lightbox {
+  width: min(1000px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: var(--radius);
+  background: var(--paper); color: var(--cocoa); overflow: visible;
 }
+.lightbox::backdrop { background: rgba(58, 36, 22, .78); }
+.lightbox figure { margin: 0; }
+.lightbox img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: var(--radius) var(--radius) 0 0; background: var(--sand); }
+.lightbox figcaption { padding: .8rem 1.2rem; font-weight: 700; display: flex; justify-content: space-between; gap: 1rem; }
+.lightbox-count { font-weight: 400; color: var(--cocoa-soft); }
+.lb-btn {
+  position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--sun); color: var(--cocoa); font-size: 2rem; line-height: 1; display: grid; place-items: center;
+}
+.lb-prev { left: -24px; top: 40%; }
+.lb-next { right: -24px; top: 40%; }
+.lb-close { right: -16px; top: -16px; background: var(--paper); border: 2px solid var(--cocoa); font-size: 1.6rem; }
+@media (max-width: 700px) {
+  .gallery-grid, .gallery-grid.is-expanded { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+  .g-item:nth-child(2), .gallery-grid.is-expanded .g-item:nth-child(7n + 8) { grid-column: span 1; }
+  .lb-prev { left: 6px; } .lb-next { right: 6px; } .lb-close { right: 6px; top: 6px; }
+}
+
+/* ---------- 12b. A day at Sunbird Hills: an exercise-book timetable ---------- */
+.day { background: var(--paper); border-block: 1px solid var(--line); }
+.day-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.day-photo { margin: 0; }
+.day-photo img { border-radius: var(--radius); aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+.day-photo figcaption { margin-top: .6rem; font-size: .9rem; color: var(--cocoa-soft); font-style: italic; }
+.day-intro { color: var(--cocoa-soft); font-size: 1.15rem; margin-bottom: 1.5rem; }
+/* the page of a pupil's exercise book: blue ruled lines and a red margin */
+.notebook {
+  background: #FFFEF8; border: 1px solid #E8E1CF; border-radius: 6px;
+  box-shadow: 0 1px 0 #E8E1CF, 0 14px 30px -22px rgba(58, 36, 22, .55);
+  padding: 1.25rem 0 .5rem;
+}
+.timetable { width: 100%; border-collapse: collapse; }
+.timetable th, .timetable td { padding: .7rem 1rem; border-bottom: 1px solid #C9DCEB; vertical-align: top; text-align: left; line-height: 1.5; }
+.timetable tr:last-child th, .timetable tr:last-child td { border-bottom: 0; }
+.timetable th { width: 7.25rem; white-space: nowrap; border-right: 2px solid #E89A9A; font-family: var(--font-head); font-weight: 700; color: var(--ember); }
+.timetable td { color: var(--cocoa-soft); }
+.timetable td strong { color: var(--cocoa); font-weight: 700; }
+@media (max-width: 860px) {
+  .day-grid { grid-template-columns: 1fr; }
+  .day-photo { max-width: 420px; }
+  .day-photo img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 420px) {
+  .timetable th { width: 5.6rem; padding-inline: .7rem; font-size: .95rem; }
+  .timetable td { padding-inline: .8rem; }
+}
+
+/* ---------- 12c. Class finder ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.finder-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.finder-intro p { color: var(--cocoa-soft); font-size: 1.15rem; }
+.age-guide { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+.age-guide summary { cursor: pointer; font-weight: 700; color: var(--ember); padding: .8rem 0; min-height: 44px; }
+.age-guide table { border-collapse: collapse; width: 100%; max-width: 22rem; font-size: .95rem; }
+.age-guide th, .age-guide td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+.finder-card { background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.1rem; }
+.field { margin: 0; padding: 0; border: 0; display: grid; gap: .4rem; }
+.field label, .field legend { font-weight: 700; padding: 0; }
+.optional { font-weight: 400; color: var(--cocoa-soft); }
+.finder-card input, .finder-card select {
+  width: 100%; min-height: 48px; padding: .55rem .8rem; font: inherit; color: var(--cocoa);
+  background: #fff; border: 2px solid #A9907A; border-radius: 10px;
+}
+.finder-card input:focus-visible, .finder-card select:focus-visible { outline: 3px solid var(--ember); outline-offset: 1px; }
+.finder-card [aria-invalid="true"] { border-color: var(--ember); }
+.dob { display: grid; grid-template-columns: 1.4fr 1fr; gap: .75rem; }
+.finder-error { margin: 0; color: var(--ember); font-weight: 700; }
+.finder-error:empty { display: none; }
+.finder-card .btn { justify-self: start; }
+.finder-result { border-top: 2px dashed var(--line); padding-top: 1.1rem; animation: result-in .3s ease-out; }
+.finder-answer { font-family: var(--font-head); font-size: 1.45rem; line-height: 1.3; margin-bottom: .3rem; }
+.finder-answer strong { color: var(--ember); }
+.finder-small { color: var(--cocoa-soft); }
+.finder-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+@keyframes result-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .finder-grid { grid-template-columns: 1fr; } }
 
 /* ---------- 13. Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -417,40 +492,54 @@ body.menu-locked { overflow: hidden; }
 .footer-note { color: var(--cocoa-soft); }
 @media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; } }
 
-/* ---------- 15. WhatsApp button (desktop) and action bar (phones) ---------- */
-.float-whatsapp {
-  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 40;
-  width: 60px; height: 60px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--leaf); color: #fff;
-  box-shadow: 0 8px 20px -6px rgba(30, 126, 69, .6);
+/* ---------- 15. Contact buttons in the corner ---------- */
+.quick-contact { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; }
+.qc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
+.qc-item { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.qc-label {
+  background: var(--paper); border: 2px solid #A9907A; border-radius: 999px;
+  padding: .3rem .8rem; font-weight: 700; font-size: .95rem; box-shadow: 0 6px 14px -8px rgba(58, 36, 22, .5);
 }
-.float-whatsapp svg { width: 32px; height: 32px; }
-.float-whatsapp:hover { background: #17693A; }
+.qc-icon {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--paper); color: var(--ember); border: 2px solid #A9907A;
+  box-shadow: 0 8px 18px -8px rgba(58, 36, 22, .55);
+}
+.qc-icon svg { width: 26px; height: 26px; }
+.qc-wa .qc-icon { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+.qc-toggle {
+  position: relative; width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--sun); color: var(--cocoa); display: grid; place-items: center;
+  box-shadow: 0 10px 22px -8px rgba(177, 58, 10, .7);
+}
+.qc-toggle svg { width: 28px; height: 28px; }
+.qc-close-icon { font-size: 2.2rem; line-height: 1; display: none; }
+.qc-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.qc-toggle:focus-visible { outline-color: var(--cocoa); }
+.quick-contact.is-open .qc-open-icon { display: none; }
+.quick-contact.is-open .qc-close-icon { display: block; }
 
-.action-bar { display: none; }
+/* Phones: the list folds away behind one button */
 @media (max-width: 760px) {
-  .float-whatsapp { display: none; }
-  body { padding-bottom: 68px; }
-  .action-bar {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-    background: var(--paper); border-top: 2px solid var(--line);
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  .action-bar a {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
-    min-height: 64px; text-decoration: none; font-weight: 700; font-size: .9rem;
-  }
-  .action-bar a + a { border-left: 1px solid var(--line); }
-  .action-bar svg { width: 24px; height: 24px; color: var(--ember); }
-  .action-bar a:nth-child(2) svg { color: var(--leaf); }
+  .quick-contact { right: 1rem; bottom: 1rem; }
+  .qc-list li { opacity: 0; visibility: hidden; transform: translateY(12px) scale(.9); transition: opacity .18s, transform .18s, visibility 0s .18s; }
+  .quick-contact.is-open .qc-list li { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
+  .quick-contact.is-open .qc-list li:nth-child(2) { transition-delay: .04s; }
+  .quick-contact.is-open .qc-list li:nth-child(1) { transition-delay: .08s; }
+}
+/* Larger screens: just the WhatsApp button, always showing */
+@media (min-width: 761px) {
+  .qc-toggle, .qc-list li:not(:nth-child(2)) { display: none; }
+  .qc-wa .qc-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
+  .qc-wa .qc-icon { width: 60px; height: 60px; }
+  .qc-wa .qc-icon svg { width: 32px; height: 32px; }
 }
 
 /* ---------- 16. Respect people who turn off motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .g-open:hover img { transform: none; }
 }
 
 /* =========================================================
@@ -518,3 +607,29 @@ html:has(.subjects-page) { scroll-padding-top: calc(var(--header-h) + 66px); }
   .subject-group:only-child .subject-list { grid-template-columns: 1fr; }
   .subject-group:only-child .subject-list li:nth-child(2) { border-top: 1px dashed var(--line); }
 }
+
+/* =========================================================
+   18. News page (news.html)
+   ========================================================= */
+.news-page-list { padding-bottom: clamp(3rem, 6vw, 5rem); }
+#news-list { display: grid; gap: 2rem; max-width: 52rem; }
+.news-article { background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.news-article img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.news-article-body { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2rem; max-width: 40rem; }
+.news-article h2 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); }
+
+/* =========================================================
+   19. Staff editor previews (used only inside /admin)
+   ========================================================= */
+.preview-wrap { padding: 1.5rem; display: grid; gap: 1rem; }
+.preview-label { margin: .5rem 0 0; font-weight: 700; color: var(--cocoa-soft); font-size: .9rem; }
+.preview-note { margin: 0; padding: .75rem 1rem; border-radius: 12px; background: var(--sand); font-weight: 700; }
+.preview-card { grid-template-columns: 1fr; }
+.preview-photo-empty {
+  aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; padding: 1rem;
+  border: 3px dashed var(--sun); background: var(--sand); color: var(--cocoa-soft); font-weight: 700;
+}
+.finder-page main { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 6rem); }
+.finder-page h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+.intake-finder { font-size: .98rem; }
+.intake-finder a { font-weight: 700; color: var(--ember); text-underline-offset: 4px; display: inline-block; padding-block: .6rem; }

@@ -1,0 +1,60 @@
+{
+  "admissions_title": "Admissions are open for 2027/28",
+  "admissions_text": "Places are still available in Crèche, KG 1 and Basic 1. JHS 1 has a waiting list.",
+  "next_term_name": "Term 2",
+  "next_term_date": "2027-01-05",
+  "intake_start": "2027-09-01",
+  "phone": "0552544304",
+  "whatsapp": "0552544304",
+  "office_hours": "Monday to Friday, 7:30 am to 4 pm",
+  "bece_rate": "100%",
+  "address": "KNUST campus, Kumasi",
+  "map_search": "Kwame Nkrumah University of Science and Technology, Kumasi",
+  "directions": [
+    "Enter KNUST through the main gate at Tech Junction.",
+    "Follow the signs for Sunbird Hills School.",
+    "Call us from the gate and we will guide you in."
+  ],
+  "school_day": [
+    {
+      "time": "06:30",
+      "title": "School bus leaves",
+      "text": "Morning pick-up routes start across campus and nearby areas."
+    },
+    {
+      "time": "07:00",
+      "title": "Gates open",
+      "text": "Teachers on duty at the gate. Early arrivals join the breakfast club."
+    },
+    {
+      "time": "07:45",
+      "title": "Morning assembly",
+      "text": "Prayers, the national anthem and the day's notices."
+    },
+    {
+      "time": "08:00",
+      "title": "Reading hour",
+      "text": "Every class starts the day with books."
+    },
+    {
+      "time": "10:00",
+      "title": "Snack break",
+      "text": "Fruit, water and play in the compound."
+    },
+    {
+      "time": "12:15",
+      "title": "Lunch",
+      "text": "Hot lunch cooked in our own kitchen."
+    },
+    {
+      "time": "13:00",
+      "title": "Clubs and lessons",
+      "text": "Football, choir, coding and art club on rotation."
+    },
+    {
+      "time": "15:00",
+      "title": "Home time",
+      "text": "Children leave only with an adult named on their pickup card."
+    }
+  ]
+}

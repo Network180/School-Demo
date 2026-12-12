@@ -1,0 +1,79 @@
+{
+  "photos": [
+    {
+      "image": "/images/two-boys-uniform.jpg",
+      "alt": "Two boys in checked school shirts sitting on a stack of blocks, smiling",
+      "caption": "Break time"
+    },
+    {
+      "image": "/images/pupils-doorway.jpg",
+      "alt": "A crowd of young children laughing and waving in a doorway",
+      "caption": "Saying hello"
+    },
+    {
+      "image": "/images/cultural-day-dance.jpg",
+      "alt": "Pupils dancing in colourful costumes on the field during Cultural Day",
+      "caption": "Cultural Day"
+    },
+    {
+      "image": "/images/kg-graduation.jpg",
+      "alt": "KG graduates in blue gowns on the school steps",
+      "caption": "KG graduation"
+    },
+    {
+      "image": "/images/gallery/teacher-helps-pupil.jpg",
+      "alt": "A teacher leaning over to help a pupil in a yellow shirt with his exercise book",
+      "caption": "Help when it's needed"
+    },
+    {
+      "image": "/images/gallery/computer-lab.jpg",
+      "alt": "Two boys sharing a laptop in class",
+      "caption": "Computer lab"
+    },
+    {
+      "image": "/images/gallery/class-cheering.jpg",
+      "alt": "A full classroom of pupils in blue uniforms cheering with their arms raised",
+      "caption": "Quiz win"
+    },
+    {
+      "image": "/images/gallery/girl-writing.jpg",
+      "alt": "A girl in a white headscarf writing carefully at her desk",
+      "caption": "Basic 3 writing"
+    },
+    {
+      "image": "/images/gallery/kg-reading.jpg",
+      "alt": "Young children holding up red reading books in a colourful classroom",
+      "caption": "KG reading corner"
+    },
+    {
+      "image": "/images/gallery/teacher-lesson.jpg",
+      "alt": "A teacher in a printed shirt explaining a point to an attentive class",
+      "caption": "Science lesson"
+    },
+    {
+      "image": "/images/gallery/smile-at-window.jpg",
+      "alt": "A boy grinning through the classroom window bars",
+      "caption": "Looking in"
+    },
+    {
+      "image": "/images/gallery/class-work-yellow.jpg",
+      "alt": "A teacher checking work with pupils in yellow shirts",
+      "caption": "Marking time"
+    },
+    {
+      "image": "/images/gallery/classroom-morning.jpg",
+      "alt": "Pupils at wooden desks in a sunny classroom",
+      "caption": "Morning lesson"
+    },
+    {
+      "image": "/images/gallery/jhs-study.jpg",
+      "alt": "Two JHS girls studying together from one textbook",
+      "caption": "JHS revision"
+    },
+    {
+      "image": "/images/pupil-classroom.jpg",
+      "alt": "A Basic 2 pupil standing proudly with her arms folded",
+      "caption": "Basic 2"
+    }
+  ]
+}

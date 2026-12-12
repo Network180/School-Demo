@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Subjects we teach | Sunbird Hills School, Tema</title>
-  <meta name="description" content="Every subject taught at Sunbird Hills School, Tema, from Crèche to JHS 3, following the national curriculum set by NaCCA.">
+  <title>Subjects we teach | Sunbird Hills School, Kumasi</title>
+  <meta name="description" content="Every subject taught at Sunbird Hills School, Kumasi, from Crèche to JHS 3, following the national curriculum set by NaCCA.">
   <meta name="theme-color" content="#FFF7E6">
   <link rel="icon" href="images/crest.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -43,6 +43,7 @@
     </symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
   </svg>
 
@@ -54,7 +55,7 @@
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Sunbird Hills School, home page">
         <svg class="brand-crest" width="40" height="48" aria-hidden="true" focusable="false"><use href="#crest"/></svg>
-        <span class="brand-name">Sunbird Hills <span class="brand-sub">School, Tema</span></span>
+        <span class="brand-name">Sunbird Hills <span class="brand-sub">School, Kumasi</span></span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Main">
@@ -234,8 +235,8 @@
         <h2>See a lesson for yourself</h2>
         <p>Visit on any school morning and sit in on a class. Call or WhatsApp us to pick a day.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="tel:+233552544304">Call 055 254 4304</a>
-          <a class="btn btn-light" href="https://wa.me/233552544304?text=Hello%2C%20I%20would%20like%20to%20visit%20the%20school" rel="noopener">Message on WhatsApp</a>
+          <a class="btn btn-primary" href="tel:+233552544304" data-phone>Call 055 254 4304</a>
+          <a class="btn btn-light" href="https://wa.me/233552544304?text=Hello%20Sunbird%20Hills%2C%20I%27d%20like%20to%20visit%20the%20school%20with%20my%20child.%20Which%20day%20is%20good%20for%20you%3F" data-whatsapp rel="noopener">Message on WhatsApp</a>
         </div>
         <p class="source-note">Subject lists from NaCCA, Ministry of Education: the standards-based curriculum for KG and primary (2019) and the Common Core Programme curriculum for JHS. Crèche and nursery routines are the school&rsquo;s own.</p>
       </div>
@@ -254,19 +255,21 @@
   </footer>
 
   <!-- Desktop: floating WhatsApp button -->
-  <aside aria-label="WhatsApp chat">
-  <a class="float-whatsapp" href="https://wa.me/233552544304" rel="noopener" aria-label="Chat with the school on WhatsApp">
-    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-  </a>
+  <!-- Contact buttons in the corner: on phones one button opens Call / WhatsApp / Directions -->
+  <aside class="quick-contact" id="quick-contact" aria-label="Contact the school">
+    <ul class="qc-list" id="qc-list">
+      <li><a class="qc-item" href="tel:+233552544304" data-phone><span class="qc-label">Call</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></a></li>
+      <li><a class="qc-item qc-wa" href="https://wa.me/233552544304?text=Hello%20Sunbird%20Hills%2C%20I%20have%20a%20question%20about%20the%20school." data-whatsapp rel="noopener"><span class="qc-label">WhatsApp</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span></a></li>
+      <li><a class="qc-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kwame+Nkrumah+University+of+Science+and+Technology%2C+Kumasi" data-directions rel="noopener"><span class="qc-label">Directions</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span></a></li>
+    </ul>
+    <button type="button" class="qc-toggle" id="qc-toggle" aria-expanded="false" aria-controls="qc-list">
+      <svg class="qc-open-icon" aria-hidden="true"><use href="#i-chat"/></svg>
+      <span class="qc-close-icon" aria-hidden="true">&times;</span>
+      <span class="qc-toggle-label">Contact us</span>
+    </button>
   </aside>
 
-  <!-- Mobile: bottom action bar -->
-  <nav class="action-bar" aria-label="Quick contact">
-    <a href="tel:+233552544304"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
-    <a href="https://wa.me/233552544304" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=Community+25+Tema" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
-  </nav>
-
+  <script src="content.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

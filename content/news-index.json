@@ -1,0 +1,44 @@
+{
+  "posts": [
+    {
+      "slug": "2026-11-06-cultural-day",
+      "title": "Cultural Day: Basic 5 wins the dance prize",
+      "date": "2026-11-06",
+      "image": "/images/cultural-day-dance.jpg",
+      "image_alt": "Pupils in kente and print outfits dancing on the school field during Cultural Day",
+      "brief": "Ten classes, ten regions of Ghana, and one very loud final dance-off on the school field.",
+      "body": "Every class represented one region of Ghana, with food, dress and a dance from that region.\n\nBasic 5 took the prize with an Adowa routine their parents helped them practise for three weeks. Thank you to every parent who sewed, cooked and cheered.\n\nPhotos from the day are in the gallery.",
+      "sample": true
+    },
+    {
+      "slug": "2026-10-15-spelling-bee",
+      "title": "Second place at the Kumasi Metro spelling bee",
+      "date": "2026-10-15",
+      "image": "",
+      "image_alt": "",
+      "brief": "Well done to Kwesi and Ama from Basic 6, who spelt their way through four rounds.",
+      "body": "Kwesi and Ama practised every lunchtime for a month with Mr. Owusu. They reached the final round before going out on the word 'onomatopoeia'.\n\nWe are proud of them, and of the eleven pupils who tried out for the team.",
+      "sample": true
+    },
+    {
+      "slug": "2026-09-29-computer-lab",
+      "title": "Our new computer lab is open",
+      "date": "2026-09-29",
+      "image": "/images/gallery/computer-lab.jpg",
+      "image_alt": "Two boys in school uniform working together on a laptop in class",
+      "brief": "Basic 4 to JHS 3 now have two Computing lessons a week in the new lab.",
+      "body": "The lab has twenty laptops, so every pupil in a class gets their own screen or shares with one partner.\n\nPupils learn typing, safe internet use and, in JHS, their first steps in coding.",
+      "sample": true
+    },
+    {
+      "slug": "2026-07-24-kg-graduation",
+      "title": "Our KG 2 class graduates to Basic 1",
+      "date": "2026-07-24",
+      "image": "/images/kg-graduation.jpg",
+      "image_alt": "KG 2 pupils in blue graduation gowns and caps posing on the school steps with their teachers",
+      "brief": "Thirty-one little graduates, one very proud set of parents, and a lot of jollof afterwards.",
+      "body": "Our KG 2 pupils sang, recited and collected their certificates in front of a full hall.\n\nThey start Basic 1 in September. Photos from the day are in the gallery.",
+      "sample": true
+    }
+  ]
+}

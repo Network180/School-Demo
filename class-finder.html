@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which class would my child join? | Sunbird Hills School, Kumasi</title>
+  <meta name="description" content="Enter your child's date of birth to see which class they would join at Sunbird Hills School, Kumasi.">
+  <meta name="theme-color" content="#FFF7E6">
+  <link rel="icon" href="images/crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="finder-page">
+  <!-- The crest is drawn once here and reused with <use>, so it can never fail to load. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="crest-clip"><path d="M22 22H178V118C178 176 140 212 100 230C60 212 22 176 22 118Z"/></clipPath>
+    </defs>
+    <symbol id="crest" viewBox="0 0 200 240">
+      <path d="M12 12H188V118C188 184 146 222 100 240C54 222 12 184 12 118Z" fill="#C2410C"/>
+      <path d="M17 17H183V118C183 180 143 217 100 235C57 217 17 180 17 118Z" fill="#FFF7E6"/>
+      <g clip-path="url(#crest-clip)">
+        <rect width="200" height="240" fill="#FFE9C2"/>
+        <g fill="#F9A03F">
+          <path d="M100 118 92 30h16z"/><path d="M100 118 48 46l12-8z"/><path d="M100 118l40-80 12 8z"/>
+          <path d="M100 118 18 82l6-14z"/><path d="M100 118l76-50 6 14z"/>
+        </g>
+        <circle cx="100" cy="118" r="40" fill="#F47A1F"/>
+        <path d="M0 128C30 122 60 150 100 154S170 122 200 124V240H0Z" fill="#7A3E17"/>
+        <path d="M0 176C50 160 80 166 100 172S160 160 200 166V240H0Z" fill="#A3561F"/>
+        <path d="M100 196C84 186 62 184 44 188V164C62 160 84 162 100 172Z" fill="#FFFDF7" stroke="#3A2416" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 196C116 186 138 184 156 188V164C138 160 116 162 100 172Z" fill="#FFFDF7" stroke="#3A2416" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 172v24" stroke="#3A2416" stroke-width="3"/>
+        <path d="M56 172c12-2 24-1 34 3m-34 4c12-2 24-1 34 3m20-7c10-4 22-5 34-3m-34 10c10-4 22-5 34-3" stroke="#F47A1F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M100 170l-3-10m7 10v-10" stroke="#3A2416" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M86 150c-6-14 4-28 20-26 12 1 18 10 16 20-2 12-16 18-28 16-10 6-20 12-32 12 8-6 16-12 24-22z" fill="#3A2416"/>
+        <path d="M106 140c8 0 14 6 12 12-6 6-16 6-22 4 2-8 4-14 10-16z" fill="#FFC94A"/>
+        <path d="M90 138c6-6 14-4 16 2-6 6-14 6-16-2z" fill="#2E7D4F"/>
+        <path d="M118 130c10-2 20 2 28 12-10-6-18-8-26-6z" fill="#3A2416"/>
+        <circle cx="113" cy="131" r="2.4" fill="#FFF7E6"/>
+      </g>
+      <path d="M22 22H178V118C178 176 140 212 100 230C60 212 22 176 22 118Z" fill="none" stroke="#C2410C" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <aside class="demo-ribbon" aria-label="Demo notice"><p>Demo website for a made-up school. Names, dates and news are samples. Calls and WhatsApp messages go to the site designer.</p></aside>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Sunbird Hills School, home page">
+        <svg class="brand-crest" width="40" height="48" aria-hidden="true" focusable="false"><use href="#crest"/></svg>
+        <span class="brand-name">Sunbird Hills <span class="brand-sub">School, Kumasi</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="subjects.html">Academics</a></li>
+          <li><a href="index.html#admissions" aria-current="page">Admissions</a></li>
+          <li><a href="index.html#news">News</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-enrol" href="index.html#admissions">Enrol now</a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- CLASS FINDER: parents enter a birth month and year; script.js works out the class -->
+    <section class="finder" id="class-finder" aria-labelledby="finder-title" data-intake="2027-09-01">
+      <div class="container finder-grid">
+        <div class="finder-intro">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Class finder</span></nav>
+          <h1 id="finder-title">Which class would your child join?</h1>
+          <p>Tell us when your child was born and we will show you their class for the next school year.</p>
+          <details class="age-guide">
+            <summary>See the full age guide</summary>
+            <table>
+              <caption class="visually-hidden">Class by age on 1 September</caption>
+              <thead><tr><th scope="col">Class</th><th scope="col">Age on 1 September</th></tr></thead>
+              <tbody><tr><td>Crèche</td><td>1</td></tr><tr><td>Nursery 1</td><td>2</td></tr><tr><td>Nursery 2</td><td>3</td></tr><tr><td>KG 1</td><td>4</td></tr><tr><td>KG 2</td><td>5</td></tr><tr><td>Basic 1</td><td>6</td></tr><tr><td>Basic 2</td><td>7</td></tr><tr><td>Basic 3</td><td>8</td></tr><tr><td>Basic 4</td><td>9</td></tr><tr><td>Basic 5</td><td>10</td></tr><tr><td>Basic 6</td><td>11</td></tr><tr><td>JHS 1</td><td>12</td></tr><tr><td>JHS 2</td><td>13</td></tr><tr><td>JHS 3</td><td>14</td></tr></tbody>
+            </table>
+          </details>
+        </div>
+        <form class="finder-card" id="finder-form" novalidate>
+          <div class="field">
+            <label for="child-name">Your child&rsquo;s first name <span class="optional">(optional)</span></label>
+            <input id="child-name" name="name" type="text" autocomplete="off" autocapitalize="words" maxlength="30">
+          </div>
+          <fieldset class="field">
+            <legend>Date of birth</legend>
+            <div class="dob">
+              <div><label for="birth-month" class="visually-hidden">Month</label>
+                <select id="birth-month" name="month" required aria-describedby="finder-error"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+              <div><label for="birth-year" class="visually-hidden">Year</label>
+                <select id="birth-year" name="year" required aria-describedby="finder-error"><option value="">Year</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option></select></div>
+            </div>
+          </fieldset>
+          <p class="finder-error" id="finder-error" role="alert"></p>
+          <button class="btn btn-primary" type="submit">Show the class</button>
+          <div class="finder-result" id="finder-result" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg width="48" height="58" aria-hidden="true" focusable="false"><use href="#crest"/></svg>
+        <p><strong>Sunbird Hills School</strong><br>Nurturing great minds, one child at a time</p>
+      </div>
+      <p class="footer-note">This is a demonstration website. Sunbird Hills School is not a real school. Photos from Pexels, used under the Pexels licence.</p>
+      <p class="footer-copy">© 2026 Sunbird Hills School</p>
+    </div>
+  </footer>
+
+  <!-- Desktop: floating WhatsApp button -->
+  <!-- Contact buttons in the corner: on phones one button opens Call / WhatsApp / Directions -->
+  <aside class="quick-contact" id="quick-contact" aria-label="Contact the school">
+    <ul class="qc-list" id="qc-list">
+      <li><a class="qc-item" href="tel:+233552544304" data-phone><span class="qc-label">Call</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></a></li>
+      <li><a class="qc-item qc-wa" href="https://wa.me/233552544304?text=Hello%20Sunbird%20Hills%2C%20I%20have%20a%20question%20about%20the%20school." data-whatsapp rel="noopener"><span class="qc-label">WhatsApp</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span></a></li>
+      <li><a class="qc-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kwame+Nkrumah+University+of+Science+and+Technology%2C+Kumasi" data-directions rel="noopener"><span class="qc-label">Directions</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span></a></li>
+    </ul>
+    <button type="button" class="qc-toggle" id="qc-toggle" aria-expanded="false" aria-controls="qc-list">
+      <svg class="qc-open-icon" aria-hidden="true"><use href="#i-chat"/></svg>
+      <span class="qc-close-icon" aria-hidden="true">&times;</span>
+      <span class="qc-toggle-label">Contact us</span>
+    </button>
+  </aside>
+
+  <script src="content.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

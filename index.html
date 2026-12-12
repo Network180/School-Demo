@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sunbird Hills School, Tema | Crèche to JHS</title>
-  <meta name="description" content="Sunbird Hills School is a private crèche, nursery, primary and JHS school in Community 25, Tema. Admissions are open for the 2027/28 school year.">
+  <title>Sunbird Hills School, Kumasi | Crèche to JHS</title>
+  <meta name="description" content="Sunbird Hills School is a private crèche, nursery, primary and JHS school on the KNUST campus, Kumasi. Admissions are open for the 2027/28 school year.">
   <meta name="theme-color" content="#FFF7E6">
   <link rel="icon" href="images/crest.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -44,6 +44,7 @@
     </symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
   </svg>
 
@@ -55,7 +56,7 @@
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Sunbird Hills School, back to top">
         <svg class="brand-crest" width="40" height="48" aria-hidden="true" focusable="false"><use href="#crest"/></svg>
-        <span class="brand-name">Sunbird Hills <span class="brand-sub">School, Tema</span></span>
+        <span class="brand-name">Sunbird Hills <span class="brand-sub">School, Kumasi</span></span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Main">
@@ -97,8 +98,8 @@
           <h1 id="hero-title">Sunbird Hills School</h1>
           <p class="hero-slogan">Nurturing great minds, one child at a time</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Book a school visit</a>
-            <a class="btn btn-light" href="#admissions">How to enrol</a>
+            <a class="btn btn-primary" href="https://wa.me/233552544304?text=Hello%20Sunbird%20Hills%2C%20I%27d%20like%20to%20visit%20the%20school%20with%20my%20child.%20Which%20day%20is%20good%20for%20you%3F" data-whatsapp rel="noopener">Book a school visit</a>
+            <a class="btn btn-light" href="class-finder.html">Which class is my child in?</a>
           </div>
         </div>
       </div>
@@ -109,8 +110,8 @@
       <dl class="facts-list">
         <div><dt>Founded</dt><dd>2009</dd></div>
         <div><dt>Classes</dt><dd>Crèche to JHS&nbsp;3</dd></div>
-        <div><dt>BECE pass rate</dt><dd>100%, every year</dd></div>
-        <div><dt>Find us</dt><dd>Community&nbsp;25, Tema</dd></div>
+        <div><dt>BECE pass rate</dt><dd><span data-bind="bece_rate">100%</span>, every year</dd></div>
+        <div><dt>Find us</dt><dd>KNUST campus, Kumasi</dd></div>
       </dl>
     </section>
 
@@ -178,99 +179,141 @@
           </ol>
         </div>
         <aside class="intake-card" aria-labelledby="intake-title">
-          <h3 id="intake-title">Admissions are open for 2027/28</h3>
-          <p>Places are still available in Crèche, KG 1 and Basic 1. JHS 1 has a waiting list.</p>
-          <p class="intake-date">Term 2 starts on <strong>Tuesday, 5 January 2027</strong></p>
+          <h3 id="intake-title" data-bind="admissions_title">Admissions are open for 2027/28</h3>
+          <p data-bind="admissions_text">Places are still available in Crèche, KG 1 and Basic 1. JHS 1 has a waiting list.</p>
+          <p class="intake-date"><span data-bind="next_term_name">Term 2</span> starts on <strong data-bind="next_term_date">Tuesday, 5 January 2027</strong></p>
+          <p class="intake-finder">Not sure which class? <a href="class-finder.html">Check with your child&rsquo;s date of birth</a></p>
           <div class="intake-actions">
-            <a class="btn btn-primary" href="https://wa.me/233552544304?text=Hello%2C%20I%20would%20like%20an%20admission%20form" rel="noopener">Ask for a form on WhatsApp</a>
-            <p class="intake-call">Questions about the term or what to bring? <a href="tel:+233552544304">Call 055&nbsp;254&nbsp;4304</a></p>
+            <a class="btn btn-primary" href="https://wa.me/233552544304?text=Hello%20Sunbird%20Hills%2C%20please%20send%20me%20an%20admission%20form." data-whatsapp rel="noopener">Ask for a form on WhatsApp</a>
+            <p class="intake-call">Questions about the term or what to bring? <a href="tel:+233552544304" data-phone>Call <span data-bind="phone">055 254 4304</span></a></p>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- NEWS & EVENTS: later these will come from the staff-only news editor -->
+    <!-- NEWS: filled from content/news-index.json (written by the school in /admin). -->
     <section class="news section" id="news" aria-labelledby="news-title">
       <div class="container">
         <div class="section-head section-head-row">
-          <h2 id="news-title">News and events</h2>
-          <a class="text-link" href="#news">All news</a>
+          <h2 id="news-title">News</h2>
+          <a class="text-link" href="news.html">All news</a>
         </div>
-        <div class="news-grid">
+        <div class="news-grid" id="news-grid">
           <article class="post post-featured">
-            <img src="images/kg-graduation.jpg" width="800" height="533" loading="lazy"
-                 alt="KG 2 pupils in blue graduation gowns and caps posing on the school steps with their teachers">
-            <div class="post-body">
-              <p class="post-meta"><time datetime="2026-07-24">24 July 2026</time> <span class="sample-tag">Sample post</span></p>
-              <h3><a href="#news">Our KG 2 class graduates to Basic 1</a></h3>
-              <p>Thirty-one little graduates, one very proud set of parents, and a lot of jollof afterwards. Photos from the day are now in the gallery.</p>
-            </div>
-          </article>
-          <article class="post">
-            <img src="images/cultural-day-dance.jpg" width="800" height="533" loading="lazy"
-                 alt="Pupils in kente and print outfits dancing on the school field during Cultural Day">
+            <img src="images/cultural-day-dance.jpg" loading="lazy" alt="Pupils in kente and print outfits dancing on the school field during Cultural Day">
             <div class="post-body">
               <p class="post-meta"><time datetime="2026-11-06">6 November 2026</time> <span class="sample-tag">Sample post</span></p>
-              <h3><a href="#news">Cultural Day: Basic 5 wins the dance prize</a></h3>
+              <h3><a href="news.html#2026-11-06-cultural-day">Cultural Day: Basic 5 wins the dance prize</a></h3>
+              <p>Ten classes, ten regions of Ghana, and one very loud final dance-off on the school field.</p>
             </div>
           </article>
           <article class="post post-text">
             <div class="post-body">
               <p class="post-meta"><time datetime="2026-10-15">15 October 2026</time> <span class="sample-tag">Sample post</span></p>
-              <h3><a href="#news">Second place at the Tema Metro spelling bee</a></h3>
+              <h3><a href="news.html#2026-10-15-spelling-bee">Second place at the Kumasi Metro spelling bee</a></h3>
               <p>Well done to Kwesi and Ama from Basic 6, who spelt their way through four rounds.</p>
             </div>
           </article>
-        </div>
-
-        <div class="events">
-          <h3 class="events-title">Coming up</h3>
-          <ul class="event-list">
-            <li><time datetime="2026-12-18"><span class="d">18</span><span class="m">Dec</span></time><div><strong>Christmas party and carols</strong><span>Parents welcome from 10&nbsp;am</span></div></li>
-            <li><time datetime="2027-01-05"><span class="d">5</span><span class="m">Jan</span></time><div><strong>Term 2 begins</strong><span>School bus runs from 6:30&nbsp;am</span></div></li>
-            <li><time datetime="2027-01-23"><span class="d">23</span><span class="m">Jan</span></time><div><strong>PTA meeting</strong><span>Saturday, 9&nbsp;am, school hall</span></div></li>
-          </ul>
+          <article class="post">
+            <img src="images/gallery/computer-lab.jpg" loading="lazy" alt="Two boys in school uniform working together on a laptop in class">
+            <div class="post-body">
+              <p class="post-meta"><time datetime="2026-09-29">29 September 2026</time> <span class="sample-tag">Sample post</span></p>
+              <h3><a href="news.html#2026-09-29-computer-lab">Our new computer lab is open</a></h3>
+              
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- GALLERY -->
+    <!-- A DAY AT SUNBIRD HILLS: an exercise-book timetable. Times come from content/settings.json -->
+    <section class="day section" aria-labelledby="day-title">
+      <div class="container day-grid">
+        <figure class="day-photo">
+          <img src="images/gallery/teacher-helps-pupil.jpg" width="525" height="700" loading="lazy" alt="A teacher leaning over to help a pupil in a yellow shirt with his exercise book">
+          <figcaption>Basic 4, a Tuesday morning</figcaption>
+        </figure>
+        <div>
+          <h2 id="day-title">A day at Sunbird Hills</h2>
+          <p class="day-intro">What your child&rsquo;s day looks like, from the first bus to the last pickup.</p>
+          <div class="notebook">
+            <table class="timetable">
+              <caption class="visually-hidden">The school day, hour by hour</caption>
+              <tbody id="day-line">
+              <tr><th scope="row"><time datetime="06:30">6:30&nbsp;am</time></th><td><strong>School bus leaves</strong> Morning pick-up routes start across campus and nearby areas.</td></tr>
+              <tr><th scope="row"><time datetime="07:00">7:00&nbsp;am</time></th><td><strong>Gates open</strong> Teachers on duty at the gate. Early arrivals join the breakfast club.</td></tr>
+              <tr><th scope="row"><time datetime="07:45">7:45&nbsp;am</time></th><td><strong>Morning assembly</strong> Prayers, the national anthem and the day&#x27;s notices.</td></tr>
+              <tr><th scope="row"><time datetime="08:00">8:00&nbsp;am</time></th><td><strong>Reading hour</strong> Every class starts the day with books.</td></tr>
+              <tr><th scope="row"><time datetime="10:00">10:00&nbsp;am</time></th><td><strong>Snack break</strong> Fruit, water and play in the compound.</td></tr>
+              <tr><th scope="row"><time datetime="12:15">12:15&nbsp;pm</time></th><td><strong>Lunch</strong> Hot lunch cooked in our own kitchen.</td></tr>
+              <tr><th scope="row"><time datetime="13:00">1:00&nbsp;pm</time></th><td><strong>Clubs and lessons</strong> Football, choir, coding and art club on rotation.</td></tr>
+              <tr><th scope="row"><time datetime="15:00">3:00&nbsp;pm</time></th><td><strong>Home time</strong> Children leave only with an adult named on their pickup card.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: photos come from content/gallery.json. The first 4 show; the button opens the rest. -->
     <section class="gallery section" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section-head section-head-row">
           <h2 id="gallery-title">Life at Sunbird Hills</h2>
-          <a class="text-link" href="#gallery">Open the gallery</a>
         </div>
-        <div class="gallery-grid">
-          <figure class="g-tall"><img src="images/two-boys-uniform.jpg" width="800" height="1000" loading="lazy" alt="Two boys in checked school shirts sitting on a stack of blocks, smiling at the camera"><figcaption>Break time</figcaption></figure>
-          <figure class="g-wide"><img src="images/pupils-doorway.jpg" width="800" height="533" loading="lazy" alt="A crowd of young children laughing and waving in a doorway"><figcaption>Saying hello</figcaption></figure>
-          <figure><img src="images/cultural-day-dance.jpg" width="800" height="533" loading="lazy" alt="Pupils dancing in colourful costumes on the field during Cultural Day"><figcaption>Cultural Day</figcaption></figure>
-          <figure><img src="images/kg-graduation.jpg" width="800" height="533" loading="lazy" alt="KG graduates in blue gowns on the school steps"><figcaption>KG graduation</figcaption></figure>
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="g-item"><button type="button" class="g-open" data-index="0" aria-label="Open photo: Break time"><img src="images/two-boys-uniform.jpg" loading="lazy" alt="Two boys in checked school shirts sitting on a stack of blocks, smiling"></button><figcaption>Break time</figcaption></figure>
+          <figure class="g-item"><button type="button" class="g-open" data-index="1" aria-label="Open photo: Saying hello"><img src="images/pupils-doorway.jpg" loading="lazy" alt="A crowd of young children laughing and waving in a doorway"></button><figcaption>Saying hello</figcaption></figure>
+          <figure class="g-item"><button type="button" class="g-open" data-index="2" aria-label="Open photo: Cultural Day"><img src="images/cultural-day-dance.jpg" loading="lazy" alt="Pupils dancing in colourful costumes on the field during Cultural Day"></button><figcaption>Cultural Day</figcaption></figure>
+          <figure class="g-item"><button type="button" class="g-open" data-index="3" aria-label="Open photo: KG graduation"><img src="images/kg-graduation.jpg" loading="lazy" alt="KG graduates in blue gowns on the school steps"></button><figcaption>KG graduation</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="4" aria-label="Open photo: Help when it&#x27;s needed"><img src="images/gallery/teacher-helps-pupil.jpg" loading="lazy" alt="A teacher leaning over to help a pupil in a yellow shirt with his exercise book"></button><figcaption>Help when it&#x27;s needed</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="5" aria-label="Open photo: Computer lab"><img src="images/gallery/computer-lab.jpg" loading="lazy" alt="Two boys sharing a laptop in class"></button><figcaption>Computer lab</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="6" aria-label="Open photo: Quiz win"><img src="images/gallery/class-cheering.jpg" loading="lazy" alt="A full classroom of pupils in blue uniforms cheering with their arms raised"></button><figcaption>Quiz win</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="7" aria-label="Open photo: Basic 3 writing"><img src="images/gallery/girl-writing.jpg" loading="lazy" alt="A girl in a white headscarf writing carefully at her desk"></button><figcaption>Basic 3 writing</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="8" aria-label="Open photo: KG reading corner"><img src="images/gallery/kg-reading.jpg" loading="lazy" alt="Young children holding up red reading books in a colourful classroom"></button><figcaption>KG reading corner</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="9" aria-label="Open photo: Science lesson"><img src="images/gallery/teacher-lesson.jpg" loading="lazy" alt="A teacher in a printed shirt explaining a point to an attentive class"></button><figcaption>Science lesson</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="10" aria-label="Open photo: Looking in"><img src="images/gallery/smile-at-window.jpg" loading="lazy" alt="A boy grinning through the classroom window bars"></button><figcaption>Looking in</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="11" aria-label="Open photo: Marking time"><img src="images/gallery/class-work-yellow.jpg" loading="lazy" alt="A teacher checking work with pupils in yellow shirts"></button><figcaption>Marking time</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="12" aria-label="Open photo: Morning lesson"><img src="images/gallery/classroom-morning.jpg" loading="lazy" alt="Pupils at wooden desks in a sunny classroom"></button><figcaption>Morning lesson</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="13" aria-label="Open photo: JHS revision"><img src="images/gallery/jhs-study.jpg" loading="lazy" alt="Two JHS girls studying together from one textbook"></button><figcaption>JHS revision</figcaption></figure>
+          <figure class="g-item" hidden><button type="button" class="g-open" data-index="14" aria-label="Open photo: Basic 2"><img src="images/pupil-classroom.jpg" loading="lazy" alt="A Basic 2 pupil standing proudly with her arms folded"></button><figcaption>Basic 2</figcaption></figure>
+        </div>
+        <div class="gallery-more">
+          <button type="button" class="btn btn-light" id="gallery-toggle" aria-expanded="false" aria-controls="gallery-grid">See all 15 photos</button>
         </div>
       </div>
+      <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+        <figure>
+          <img id="lightbox-img" alt="">
+          <figcaption aria-live="polite"><span id="lightbox-caption"></span> <span class="lightbox-count" id="lightbox-count"></span></figcaption>
+        </figure>
+        <button type="button" class="lb-btn lb-prev" id="lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+        <button type="button" class="lb-btn lb-next" id="lightbox-next" aria-label="Next photo">&rsaquo;</button>
+        <button type="button" class="lb-btn lb-close" id="lightbox-close" aria-label="Close photo viewer" autofocus>&times;</button>
+      </dialog>
     </section>
 
-    <!-- CONTACT -->
+    <!-- CONTACT: details come from content/settings.json -->
     <section class="contact section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div>
           <h2 id="contact-title">Visit us</h2>
           <address>
-            <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Plot 14, Sunbird Close, Community 25, Tema<br>Digital address: GT-000-0000</span></p>
-            <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+233552544304">055 254 4304</a></p>
-            <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="https://wa.me/233552544304" rel="noopener">Chat with us on WhatsApp</a></p>
+            <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-bind="address">KNUST campus, Kumasi</span></p>
+            <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+233552544304" data-phone data-bind="phone">055 254 4304</a></p>
+            <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="https://wa.me/233552544304?text=Hello%20Sunbird%20Hills%2C%20I%20have%20a%20question%20about%20the%20school." data-whatsapp rel="noopener">Ask us a question on WhatsApp</a></p>
           </address>
-          <p class="hours"><strong>Office hours:</strong> Monday to Friday, 7:30&nbsp;am to 4&nbsp;pm</p>
-          <a class="btn btn-primary" href="tel:+233552544304">Call the school office</a>
+          <p class="hours"><strong>Office hours:</strong> <span data-bind="office_hours">Monday to Friday, 7:30 am to 4 pm</span></p>
+          <a class="btn btn-primary" href="tel:+233552544304" data-phone>Call the school office</a>
         </div>
         <div class="directions">
           <h3>Finding the gate</h3>
-          <ol>
-            <li>From the Community 25 roundabout, take the road towards the mall.</li>
-            <li>Turn left at the yellow MTN mobile money kiosk.</li>
-            <li>We are the cream building with the orange gate, opposite the church.</li>
+          <ol id="directions-list">
+            <li>Enter KNUST through the main gate at Tech Junction.</li>
+            <li>Follow the signs for Sunbird Hills School.</li>
+            <li>Call us from the gate and we will guide you in.</li>
           </ol>
-          <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=Community+25+Tema" rel="noopener">Open in Google Maps</a>
+          <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kwame+Nkrumah+University+of+Science+and+Technology%2C+Kumasi" data-directions rel="noopener">Get directions</a>
         </div>
       </div>
     </section>
@@ -287,20 +330,21 @@
     </div>
   </footer>
 
-  <!-- Desktop: floating WhatsApp button -->
-  <aside aria-label="WhatsApp chat">
-  <a class="float-whatsapp" href="https://wa.me/233552544304" rel="noopener" aria-label="Chat with the school on WhatsApp">
-    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-  </a>
+  <!-- Contact buttons in the corner: on phones one button opens Call / WhatsApp / Directions -->
+  <aside class="quick-contact" id="quick-contact" aria-label="Contact the school">
+    <ul class="qc-list" id="qc-list">
+      <li><a class="qc-item" href="tel:+233552544304" data-phone><span class="qc-label">Call</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></a></li>
+      <li><a class="qc-item qc-wa" href="https://wa.me/233552544304?text=Hello%20Sunbird%20Hills%2C%20I%20have%20a%20question%20about%20the%20school." data-whatsapp rel="noopener"><span class="qc-label">WhatsApp</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span></a></li>
+      <li><a class="qc-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kwame+Nkrumah+University+of+Science+and+Technology%2C+Kumasi" data-directions rel="noopener"><span class="qc-label">Directions</span><span class="qc-icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span></a></li>
+    </ul>
+    <button type="button" class="qc-toggle" id="qc-toggle" aria-expanded="false" aria-controls="qc-list">
+      <svg class="qc-open-icon" aria-hidden="true"><use href="#i-chat"/></svg>
+      <span class="qc-close-icon" aria-hidden="true">&times;</span>
+      <span class="qc-toggle-label">Contact us</span>
+    </button>
   </aside>
 
-  <!-- Mobile: bottom action bar -->
-  <nav class="action-bar" aria-label="Quick contact">
-    <a href="tel:+233552544304"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
-    <a href="https://wa.me/233552544304" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=Community+25+Tema" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
-  </nav>
-
+  <script src="content.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

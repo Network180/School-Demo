@@ -1,0 +1,120 @@
+# Decap CMS settings for the Sunbird Hills staff editor (yoursite/admin).
+# Only people the school invites in Decap Turbo can log in. Everyone else can only read the site.
+
+backend:
+  name: turbo-github
+  turbo_site_id: PASTE-YOUR-TURBO-SITE-ID-HERE   # from turbo.decapcms.org, site Overview tab
+  branch: main
+
+local_backend: true        # lets you test on your own computer with "npx decap-server"
+publish_mode: simple       # Publish goes live straight away (no review step)
+logo_url: /images/crest.svg
+site_url: /
+display_url: /
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: news
+    label: News
+    label_singular: News post
+    description: Posts appear on the homepage (newest three) and on the News page.
+    folder: content/news
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}  ({{date}})"
+    sortable_fields: ["date", "title"]
+    fields:
+      - label: Headline
+        name: title
+        widget: string
+        hint: "Short and clear, e.g. Basic 6 wins the district quiz"
+      - label: Date
+        name: date
+        widget: datetime
+        default: "{{now}}"
+        format: "YYYY-MM-DD"
+        date_format: "D MMMM YYYY"
+        time_format: false
+      - label: Main photo
+        name: image
+        widget: image
+        required: false
+        hint: "A wide photo works best. Leave empty for a text-only post."
+      - label: Describe the photo
+        name: image_alt
+        widget: string
+        required: false
+        hint: "One line for parents who cannot see it, e.g. Basic 6 pupils holding their trophy"
+      - label: Brief
+        name: brief
+        widget: text
+        pattern: ['^[\s\S]{1,220}$', "Keep the brief to one or two sentences (under 220 characters)"]
+        hint: "Shown on the homepage card under the headline."
+      - label: Full story
+        name: body
+        widget: text
+        required: false
+        hint: "Shown on the News page. Leave an empty line between paragraphs."
+      - label: Hide this post
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+        hint: "Switch on to take a post off the website without deleting it."
+
+  - name: school
+    label: School details
+    description: Things that change every term. Saving updates the website in about a minute.
+    files:
+      - name: settings
+        label: Term dates, admissions and contacts
+        file: content/settings.json
+        format: json
+        fields:
+          - { label: "Admissions heading", name: admissions_title, widget: string }
+          - { label: "Places available", name: admissions_text, widget: text, hint: "Which classes still have places, and which have a waiting list." }
+          - { label: "Next term name", name: next_term_name, widget: string, hint: "e.g. Term 2" }
+          - { label: "Next term starts on", name: next_term_date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false }
+          - { label: "Next school year starts on", name: intake_start, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, hint: "Used by 'Which class would your child join?'" }
+          - { label: "Phone number", name: phone, widget: string, hint: "e.g. 0552544304. Used by every Call button." }
+          - { label: "WhatsApp number", name: whatsapp, widget: string, hint: "e.g. 0552544304. Used by every WhatsApp button." }
+          - { label: "Office hours", name: office_hours, widget: string }
+          - { label: "BECE pass rate", name: bece_rate, widget: string, hint: "Only publish a rate you can show from WAEC results." }
+          - { label: "Address shown on the site", name: address, widget: string }
+          - { label: "Place name for Google Maps directions", name: map_search, widget: string, hint: "What a parent would type into Google Maps to find the school." }
+          - label: Directions to the gate
+            name: directions
+            widget: list
+            field: { label: Step, name: step, widget: string }
+          - label: A day at Sunbird Hills
+            name: school_day
+            widget: list
+            label_singular: time slot
+            summary: "{{fields.time}}  {{fields.title}}"
+            fields:
+              - { label: "Time (24-hour, e.g. 13:00)", name: time, widget: string, pattern: ['^([01]?\d|2[0-3]):[0-5]\d$', "Use the 24-hour form, e.g. 07:45 or 13:00"] }
+              - { label: "What happens", name: title, widget: string }
+              - { label: "One line for parents", name: text, widget: string }
+
+  - name: gallery
+    label: Gallery
+    files:
+      - name: gallery
+        label: Gallery photos
+        file: content/gallery.json
+        format: json
+        fields:
+          - label: Photos
+            name: photos
+            widget: list
+            label_singular: photo
+            summary: "{{fields.caption}}"
+            hint: "The first four show on the homepage. Drag to reorder."
+            fields:
+              - { label: "Photo", name: image, widget: image }
+              - { label: "Describe the photo", name: alt, widget: string }
+              - { label: "Short caption", name: caption, widget: string, required: false }

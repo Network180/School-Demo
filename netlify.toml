@@ -1,0 +1,4 @@
+# Netlify reads this file when it publishes the site.
+[build]
+  command = "node build.js"
+  publish = "."
