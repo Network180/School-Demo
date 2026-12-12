@@ -3,7 +3,7 @@
 
 backend:
   name: turbo-github
-  turbo_site_id: PASTE-YOUR-TURBO-SITE-ID-HERE   # from turbo.decapcms.org, site Overview tab
+  turbo_site_id: 1a59bc51-204d-4222-87f7-85ad1da3f0a7   # Site ID from turbo.decapcms.org (an ID, not a password)
   branch: main
 
 local_backend: true        # lets you test on your own computer with "npx decap-server"
