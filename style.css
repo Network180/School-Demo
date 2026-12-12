@@ -112,6 +112,9 @@ address { font-style: normal; }
   margin: 0; padding: .45rem 1rem; text-align: center;
   background: var(--cocoa); color: var(--cream); font-size: .85rem;
 }
+.demo-ribbon a { color: var(--sand); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+.demo-ribbon a:hover { color: #fff; }
+.demo-ribbon a:focus-visible { outline-color: var(--sand); }
 
 /* Atkinson's slashed zero looks technical in dates and phone numbers,
    so numbers that parents read get the heading font instead. */
@@ -490,6 +493,11 @@ body.menu-locked { overflow: hidden; }
 .footer-brand { display: flex; gap: 1rem; align-items: center; }
 .footer-brand p, .footer-note, .footer-copy { margin: 0; font-size: .95rem; }
 .footer-note { color: var(--cocoa-soft); }
+.footer-note p { margin: 0; }
+.footer-note .footer-credit { margin-top: .6rem; color: var(--cocoa); }
+.footer-credit a { color: var(--ember); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+/* Phone numbers in the heading font, so the zeros are not slashed */
+.demo-ribbon a[href^="tel"], .footer-credit a[href^="tel"] { font-family: var(--font-head); }
 @media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; } }
 
 /* ---------- 15. Contact buttons in the corner ---------- */

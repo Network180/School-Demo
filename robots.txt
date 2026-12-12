@@ -1,0 +1,5 @@
+# Rules for search engines (Google, Bing...)
+User-agent: *
+Disallow: /admin/
+
+Sitemap: https://donaldschooldemo.netlify.app/sitemap.xml
