@@ -493,7 +493,10 @@ body.menu-locked { overflow: hidden; }
 @media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; } }
 
 /* ---------- 15. Contact buttons in the corner ---------- */
-.quick-contact { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; }
+/* --qc-lift keeps the buttons above Netlify's free-plan "Powered by Netlify" badge.
+   Set it to 0px once the badge is switched off (paid plan). */
+:root { --qc-lift: 72px; }
+.quick-contact { position: fixed; right: 1.25rem; bottom: calc(1.25rem + var(--qc-lift)); z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; }
 .qc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
 .qc-item { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
 .qc-label {
@@ -521,7 +524,7 @@ body.menu-locked { overflow: hidden; }
 
 /* Phones: the list folds away behind one button */
 @media (max-width: 760px) {
-  .quick-contact { right: 1rem; bottom: 1rem; }
+  .quick-contact { right: 1rem; bottom: calc(1rem + var(--qc-lift)); }
   .qc-list li { opacity: 0; visibility: hidden; transform: translateY(12px) scale(.9); transition: opacity .18s, transform .18s, visibility 0s .18s; }
   .quick-contact.is-open .qc-list li { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
   .quick-contact.is-open .qc-list li:nth-child(2) { transition-delay: .04s; }
